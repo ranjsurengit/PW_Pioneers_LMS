@@ -37,6 +37,11 @@ export class HomePage {
     this.homePgStaffTblPhnClmHdr = page.getByRole('columnheader', { name: 'Phone' });
   }
 
+  getWelcomeMessage(email) 
+  {
+    return this.page.getByText(`Welcome ${email}`,{ exact: true });
+  }
+
   async verifyAppTitle()
   {
     await expect(this.homePgAppTitle).toBeVisible({timeout: 10000}); 
