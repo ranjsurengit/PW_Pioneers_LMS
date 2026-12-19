@@ -1,4 +1,4 @@
-
+import path from 'path';
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
 import dotenv from 'dotenv';
@@ -6,13 +6,17 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 // BDD configuration
+
 const testDir = defineBddConfig({
   features: 'features/**/*.feature',
-  steps: 'steps/**/*.js',
+  steps: [
+    'steps/**/*.js',
+    'fixtures/**/*.js'
+  ],
 });
 
 // Authentication file
-const AUTH_FILE = 'playwright/.auth/admin.json';
+const AUTH_FILE = path.resolve('playwright/.auth/admin.json');
 
 export default defineConfig({
   testDir,
@@ -38,22 +42,25 @@ export default defineConfig({
   },
 
   // Browser and authentication projects
-  projects: [
+projects: [
     // Login and Logout tests - fresh browser contexts
     {
       name: 'chromium',
+      grep:/@login/,
       use: {
         ...devices['Desktop Chrome'],
       },
     },
     {
       name: 'firefox',
+      grep:/@login/,
       use: {
         ...devices['Desktop Firefox'],
       },
     },
     {
       name: 'webkit',
+      grep:/@login/,
       use: {
         ...devices['Desktop Safari'],
       },
