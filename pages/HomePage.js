@@ -11,7 +11,7 @@ export class HomePage {
     this.homePgProgramBtn = this.homePgNavBar.locator('#program');
     this.homePgBatchBtn = this.homePgNavBar.getByRole('button', { name: 'Batch' });
     this.homePgLogoutBtn = this.homePgNavBar.locator('#logout');
-  
+
     /*this.homePgAppTitle = page.getByText('LMS - Learning Management');
     this.homePghomeBtn = page.getByRole('button', { name: 'Home' });
     this.homePgProgramBtn = page.getByRole('button', { name: 'Program' });
@@ -95,7 +95,7 @@ export class HomePage {
     expect(logoutBox.x).toBeGreaterThan(navBox.x);
   }
   
-  async verifyNavBarElementsOrder()
+  /*async verifyNavBarElementsOrder(btnName)
   {
     const navButtons = [
       this.homePghomeBtn,
@@ -112,7 +112,40 @@ export class HomePage {
     for (let i = 0; i < buttonBoxes.length - 1; i++) {
       expect(buttonBoxes[i].x).toBeLessThan(buttonBoxes[i + 1].x);
     }
-  }
+  }*/
+
+  async verifyNavBarElementsOrder(buttonName) {
+
+    const navButtons = [
+        { name: 'Home', locator: this.homePghomeBtn },
+        { name: 'Program', locator: this.homePgProgramBtn },
+        { name: 'Batch', locator: this.homePgBatchBtn },
+        { name: 'Logout', locator: this.homePgLogoutBtn }
+    ];
+
+    const buttonBoxes = await Promise.all( navButtons.map(button => button.locator.boundingBox()));
+
+    buttonBoxes.forEach(box => { expect(box).not.toBeNull(); });
+
+    // Sort navigation buttons based on their left-to-right position
+    const sortedButtons = navButtons.map((button, index) => { 
+      const buttonName = button.name;
+      const xCoordinate = buttonBoxes[index].x;
+      return { name: buttonName, x: xCoordinate };
+    });
+
+    sortedButtons.sort((a, b) => {return a.x - b.x;});
+
+    // Find the requested button position
+    const buttonIndex = sortedButtons.findIndex(
+        button => button.name.toLowerCase() === buttonName.toLowerCase()
+    );
+
+    expect(buttonIndex).not.toBe(-1);
+
+    // Return position in ordinal format
+    return `${buttonIndex + 1}${['st', 'nd', 'rd'][buttonIndex] || 'th'} place`;
+}
 
   async verifyWlecomMessageAvailablity()
   {
@@ -181,6 +214,5 @@ export class HomePage {
     await expect(this.homePgStaffTblFNameClmHdr).toBeVisible(); 
     await expect(this.homePgStaffTblLNameClmHdr).toBeVisible(); 
     await expect(this.homePgStaffTblPhnClmHdr).toBeVisible(); 
-  }
- 
+  } 
 }
