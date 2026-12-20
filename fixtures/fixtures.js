@@ -3,7 +3,7 @@ import { test as base } from 'playwright-bdd';
 
 import { LoginPage } from '../pages/LoginPage.js';
 import { HomePage } from '../pages/HomePage.js';
-import { ProgramPage } from '../pages/ProgramPage.js';
+import { EditProgramPage } from '../pages/EditProgramPage.js';
 
 import { loadSessionStorage } from '../setup/sessionStorage.js';
 
@@ -39,8 +39,8 @@ export const test = base.extend({
     },
 
     programPageFixture: async ({ page }, use) => {
-        const programPageObj = new ProgramPage(page);
-        await use(programPageObj);
+        const editProgramPageObj = new EditProgramPage(page);
+        await use(editProgramPageObj);
     },
 
 });

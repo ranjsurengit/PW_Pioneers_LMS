@@ -5,6 +5,7 @@ export class HomePage
     {
         this.page = page;
         this.programButton=page.getByRole('button', { name: 'Program' });
+        this.logoutButton = page.locator('#logout');
     }
 
     getWelcomeMessage(email) 
@@ -35,11 +36,20 @@ export class HomePage
     ).toBeVisible();
 }
 
-    async verifyHomePageDisplay() {
+   /* async verifyHomePageDisplay() {
     console.log('Current URL:', this.page.url());
 
     await this.page.screenshot({
         path: 'homepage-verification.png'
     });
+}*/
+
+async verifyHomePageDisplay() {
+    await expect(this.logoutButton).toBeVisible();
+}
+
+async logout() {
+    await expect(this.logoutButton).toBeVisible();
+    await this.logoutButton.click();
 }
 }

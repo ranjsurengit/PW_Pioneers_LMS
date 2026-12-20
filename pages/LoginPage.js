@@ -9,22 +9,30 @@ export class LoginPage
         this.passWord=page.locator("#password");
         this.role=page.getByRole("combobox");
         this.loginButton=page.locator("#login");
-
-        //this.errMsgUserName=page.getByRole('alert', {name: ' Please enter your user name ', exact:true});
-        this.errMsgUserName = page.getByText(
-    'Please enter your user name',
-    { exact: true }
-);
-        //this.errMsgPassWord=page.getByRole('alert', {name: ' Please enter your password ', exact:true});
+        this.errMsgUserName = page.getByText('Please enter your user name',{ exact: true });
         this.errMsgPassWord=page.getByText('Please enter your password');
         this.errMsgRole=page.getByText('Please select your Role');
-        //getByRole('alert', {name: ' Please select your Role ', exact:true});
         this.errMsgInvalidCred=page.getByText('Invalid username and password');
-        //getByRole('alert', {name: ' Invalid username and password Please try again ', exact:true});
         this.errMsgIncorrectRole=page.getByText('Please select correct role');
-
         this.instructionMsg=this.loginMessage = page.getByText('Please login to LMS application', {exact: true});
 
+        // UI Verification Locators
+this.appTitle = page.getByText('LMS - Learning Management System', { exact: true });
+
+this.inputFields = page.locator('#username, #password');
+
+this.rolePlaceholder = page.getByRole('option', {
+    name: /select the role/i
+});
+
+    this.applicationImage = page.locator('img.images');
+    // Username field UI locators
+this.userNameLabel = page.locator('label[for="username"]');
+this.userNameAsterisk = this.userNameLabel.locator('.mat-placeholder-required');
+// Password field UI locators
+this.passWordLabel = page.locator('label[for="password"]');
+this.passWordAsterisk = this.passWordLabel.locator('.mat-placeholder-required');
+this.rolePlaceholder = page.locator('.mat-select-placeholder');
     }
 
 
@@ -113,65 +121,6 @@ export class LoginPage
             throw new Error(`Unexpected error message: ${expectedMessage}`);
     }
     }
-   /* async verifyInvalidCredErrMsg()
-    {
-        await expect(this.errMsgInvalidCred).toBeVisible();
-    }
-
-    async verifyEmptyUsernameErrMsg()
-    {
-        await expect(this.errMsgUserName).toBeVisible();
-    }
-
-    async verifyEmptyPasswordErrMsg()
-    {
-        await expect(this.errMsgPassWord).toBeVisible();
-    }
-
-    async verifyEmptyRoleErrMsg()
-    {
-        await expect(this.errMsgRole).toBeVisible();
-    }
-
-    async verifyIncorrectRoleErrMsg()
-    {
-        await expect(this.errMsgIncorrectRole).toBeVisible();
-    }
-*/
-    async invalidURL()
-    {
-
-    }
-
-    async brokenLink()
-    {
-
-    }
-
-    async validLogin()
-    {
-
-    }
-
-    async verifySuccessfulLogin()
-    {
-        
-    }
-
-    async verifyTitle()
-    {
-
-    }
-
-    async verifyLogo()
-    {
-
-    }
-
-    async verifyCompanyName()
-    {
-
-    }
 
     async verifyInstructionMsg()
     {
@@ -179,70 +128,84 @@ export class LoginPage
 
     }
 
-    async verifyInputFieldDisplay()
-    {
+    async verifyAppTitle() {
+    await expect(this.appTitle).toBeVisible();
+}
 
-    }
+async verifyTwoInputFields() {
+    await expect(this.inputFields).toHaveCount(2);
+}
 
-    async verifyRoleDropdownDispla()
-    {
+async verifyRoleDropdown() {
+    await expect(this.role).toBeVisible();
+}
 
-    }
+async verifyRolePlaceholder() {
+    await expect(this.rolePlaceholder).toBeVisible();
+}
 
-    async verifyUserTextPresence()
-    {
+async verifyLoginButton() {
+    await expect(this.loginButton).toBeVisible();
+}
 
-    }
+async verifyApplicationImage() {
+    await expect(this.applicationImage).toBeVisible();
+    await expect(this.applicationImage).toHaveAttribute(
+        'src',
+        'assets/img/LMS-logo.jpg'
+    );
+}
 
-    async verifyPasswordTextPresence()
-    {
+async verifyUserNameLabel() {
+    await expect(this.userNameLabel).toBeVisible();
+    await expect(this.userNameLabel).toContainText('User');
+}
 
-    }
+async verifyUserNameAsterisk() {
+    await expect(this.userNameAsterisk).toBeVisible();
+    await expect(this.userNameAsterisk).toContainText('*');
+}
 
-    async verifyUserAsterisk()
-    {
+async verifyPasswordLabel() {
+    await expect(this.passWordLabel).toBeVisible();
+    await expect(this.passWordLabel).toContainText('Password');
+}
 
-    }
+async verifyPasswordAsterisk() {
+    await expect(this.passWordAsterisk).toBeVisible();
+    await expect(this.passWordAsterisk).toContainText('*');
+}
 
-    async verifyPasswordAsterisk()
-    {
+async verifyRoleDropdown() {
+    await expect(this.role).toBeVisible();
+    await expect(this.role).toHaveCount(1);
+}
 
-    }
+async verifyRolePlaceholder() {
+    await expect(this.rolePlaceholder).toBeVisible();
+    await expect(this.rolePlaceholder).toHaveText('Select the role');
+}
 
-    async verifyDropdownPlaceholder()
-    {
+async verifyLoginButton() {
+    await expect(this.loginButton).toBeVisible();
+    await expect(this.loginButton).toHaveText('Login');
+    await expect(this.loginButton).toBeEnabled();
+}
 
-    }
+async verifyLoginPage() {
+    await expect(this.applicationImage).toBeVisible();
+    await expect(this.instructionMsg).toBeVisible();
+    await expect(this.userName).toBeVisible();
+    await expect(this.passWord).toBeVisible();
+    await expect(this.role).toBeVisible();
+    await expect(this.loginButton).toBeVisible();
+}
 
-    async verifyDropdownOptions()
-    {
+async verifyInstructionText(expectedText) {
+    await expect(this.instructionMsg).toBeVisible();
+    await expect(this.instructionMsg).toHaveText(expectedText);
+}
 
-    }
-
-    async verifyLoginFormAlignment()
-    {
-
-    }
-
-    async verifyInputFieldLabelAlignment()
-    {
-
-    }
-
-    async verifyLoginButtonDisplay()
-    {
-
-    }
-
-    async verifyUserPlaceholderColor()
-    {
-
-    }
-
-    async verifyPasswordPlaceholderColor()
-    {
-
-    }
 
 
 }
