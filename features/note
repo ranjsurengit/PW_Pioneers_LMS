@@ -1,0 +1,4 @@
+await page.locator('.cdk-overlay-backdrop').click();
+await page.getByRole('button', { name: 'Program' }).click();
+await page.locator('.cdk-overlay-backdrop').click();
+await page.getByRole('textbox', { name: 'Search...' }).click();
