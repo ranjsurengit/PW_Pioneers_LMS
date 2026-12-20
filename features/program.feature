@@ -35,6 +35,17 @@ Feature: Program Management
   Scenario: Manage program heading alignment
     Given Admin is on home page after Login
     When Admin clicks "Program" on the navigation bar
-    Then Admin should see manage program heading centered
+    Then Admin should see manage program heading aligned on the left side
 
+@ManageProgramTC3 @manage-ui
+  Scenario: Multiple Delete button state
+    Given Admin is on home page after Login
+    When Admin clicks "Program" on the navigation bar
+    Then Admin should see a Delete button in left top is disabled
+
+@ManageProgramTC4 @manage-ui
+  Scenario: Search box is displayed
+    Given Admin is on home page after Login
+    When Admin clicks "Program" on the navigation bar
+    Then Admin should see Search bar
   

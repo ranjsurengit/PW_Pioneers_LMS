@@ -60,30 +60,27 @@ Then('Admin should see the heading {string}', async ({ page }, heading) => {
 });
 
 // TC2: Manage Program heading alignment
-Then('Admin should see manage program heading centered', async ({ page }) => {
+Then('Admin should see manage program heading aligned on the left side', async ({ page }) => {
   const programPage = new ProgramPage(page);
-  await programPage.verifyManageProgramHeadingCenterAlignment();
+  await programPage.verifyManageProgramHeadingLeftAlignment();
 });
+
+// TC3: Multiple Delete button state
+Then('Admin should see a Delete button in left top is disabled', async ({ page }) => {
+    const programPage = new ProgramPage(page);
+    await programPage.verifyDeleteButtonDisabled();
+  });
+
+// TC4: Search box is displayed
+Then('Admin should see Search bar', async ({ page }) => {
+    const programPage = new ProgramPage(page);
+    await programPage.verifySearchBoxDisplayed();
+  });
 
 /*
-Then('Admin should see the heading {string}', async ({}, arg) => {
-  // Step: Then Admin should see the heading "Manage Program"
-  // From: features\manageProgramUI.feature:11:5
-});
-
 Then('Admin should see manage program heading aligned on the left side', async ({}) => {
   // Step: Then Admin should see manage program heading aligned on the left side
   // From: features\manageProgramUI.feature:17:5
-});
-
-Then('Admin should see a Delete button in left top is disabled', async ({}) => {
-  // Step: Then Admin should see a Delete button in left top is disabled
-  // From: features\manageProgramUI.feature:23:5
-});
-
-Then('Admin should see Search bar', async ({}) => {
-  // Step: Then Admin should see Search bar
-  // From: features\manageProgramUI.feature:29:5
 });
 
 Then('Admin should see search... placeholder text', async ({}) => {
@@ -124,4 +121,5 @@ Then('Admin should see the text as {string} along with Pagination controls below
 Then('Admin should see the footer as {string} z- Total number of records', async ({}, arg) => {
   // Step: Then Admin should see the footer as "In total there are z programs" z- Total number of records
   // From: features\manageProgramUI.feature:80:5
-});*/
+});
+*/
