@@ -13,6 +13,8 @@ export async function saveSessionStorage(page) {
     //console.log('SessionStorage keys:', sessionData.map(([key]) => key));
     //console.log('SessionStorage entry count:', sessionData.length);
 
+    fs.mkdirSync(path.dirname(sessionFile), { recursive: true });
+    
     fs.writeFileSync(
         sessionFile,
         JSON.stringify(sessionData, null, 2)
