@@ -27,7 +27,6 @@ export class LoginPage
 
     }
 
-
     async launchURL() 
     {
     await this.page.goto(process.env.LMS_BASE_URL);

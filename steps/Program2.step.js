@@ -2,10 +2,10 @@ import { createBdd } from 'playwright-bdd';
 const { Given, When, Then } = createBdd();
 import { expect } from '@playwright/test';
 
-Given('Admin navigates to program page after logged in', async ({}) => {
+//Given('Admin navigates to program page after logged in', async ({}) => {
   // Step: Given Admin navigates to program page after logged in
   // From: features\ProgramPagination.feature:6:7
-});
+//});
 
 Given('Admin is on Program page with multiple program records', async ({}) => {
   // Step: Given Admin is on Program page with multiple program records
@@ -96,10 +96,10 @@ Then('{string} should be displayed', async ({}, arg) => {
   // From: features\ProgramPaginationNoRecords.feature:11:13
 });
 
-Given('Admin is on Program page', async ({}) => {
+//Given('Admin is on Program page', async ({}) => {
   // Step: Given Admin is on Program page
   // From: features\ProgramSearch.feature:10:13
-});
+//});
 
 When('Admin enters the program name in search box', async ({}) => {
   // Step: When Admin enters the program name in search box

@@ -20,8 +20,17 @@ test('Authenticate Admin and save storage state', async ({ page }) =>
     await loginPage.launchURL();
 
     await loginPage.login(process.env.LMS_USERNAME,process.env.LMS_PASSWORD,process.env.LMS_ROLE);
+    
+    //Verify Dashboard and Logout availability
+    await expect(page.getByText('Dashboard', { exact: true })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByText('Logout', { exact: true })).toBeVisible();
 
-    await expect(homePage.getWelcomeMessage(process.env.LMS_USERNAME)).toBeVisible();
+    // Verify that the authentication token exists
+    //const token = await page.evaluate(() => sessionStorage.getItem('token'));
+    //expect(token).toBeTruthy();
+    
+    //Verify Welcome message availability
+    //await expect(homePage.getWelcomeMessage(process.env.LMS_USERNAME)).toBeVisible({ timeout: 15000 });
 
     await saveSessionStorage(page);
 

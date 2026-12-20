@@ -1,23 +1,31 @@
 import { createBdd } from 'playwright-bdd';
-const { Given, When, Then } = createBdd();
 import { expect } from '@playwright/test';
 import { test } from '../fixtures/fixtures.js';
 
-Given('Admin gives the valid LMS portal URL', async ({}) => {
+const { Given, When, Then } = createBdd(test);
+
+Given('Admin gives the valid LMS portal URL', async ({loginPageFixture}) => {
   // Step: Given Admin gives the valid LMS portal URL
   // From: features\Home.feature:8:7
+  await loginPageFixture.launchURL();
+  //await page.goto(process.env.LMS_BASE_URL);
+  // console.log('LMS URL:', process.env.LMS_BASE_URL);
+  // console.log('Current URL:', page.url());
+  // console.log('Page title:', await page.title());
 });
 
-Given('Admin is on login Page', async ({}) => {
+//Given('Admin is on login Page', async ({}) => {
   // Step: Given Admin is on login Page
   // From: features\Home.feature:12:13
 
-});
+//});
 
-When('Admin clicks login in button after entering  a valid credential', async ({}) => {
-  // Step: When Admin clicks login in button after entering  a valid credential
+//When('Admin clicks login in button after entering a valid credential', async ({}) => {
+  // Step: Admin clicks login in button after entering a valid credential
   // From: features\Home.feature:13:13
-});
+  //await loginPageFixture.launchURL();
+  //await page.goto('/');
+//});
 
 Then('Admin should see LMS -Learning management system as title', async ({homePageFixture}) => {
   // Step: Then Admin should see LMS -Learning management system as title
@@ -46,7 +54,7 @@ Then('Admin should see correct spelling and space in LMS title', async ({homePag
 Then('Admin should see the navigation bar text on the top right side', async ({homePageFixture}) => {
   // Step: Then Admin should see the navigation bar text on the top right side
   // From: features\Home.feature:38:13
-  await homePageFixture.verifyAppTitleTxtSpelling();
+  await homePageFixture.verifyNavBarElementsAlignment();
 });
 
 Then('Admin should see home in the 1st place', async ({homePageFixture}) => {
@@ -119,8 +127,8 @@ Then('Admin should see the Staff Data table', async ({homePageFixture}) => {
   await homePageFixture.verifyStaffTableAvailability();
 });
 
-Then('Admin should see the headers in the Staff Data table', async ({homePageFixture}, dataTable) => {
-  // Step: Then Admin should see the headers in the Staff Data table
+Then('Admin should see the headers #, First Name, Last Name, Phone in the Staff Data table', async ({homePageFixture}) => {
+  // Step: Then Admin should see the headers #, First Name, Last Name, Phone in the Staff Data table
   // From: features\Home.feature:113:13
   await homePageFixture.verifyStaffTableHeaderElements();
 });

@@ -6,7 +6,7 @@ export class HomePage {
     this.page = page;
     
     this.homePgNavBar = page.locator('mat-toolbar');
-    this.homePgAppTitle = this.homePgNavBar.locator('span:not(.fill-remaining-space)');
+    this.homePgAppTitle = this.homePgNavBar.getByText('LMS - Learning Management System', { exact: true });
     this.homePghomeBtn = this.homePgNavBar.locator('#dashboard');
     this.homePgProgramBtn = this.homePgNavBar.locator('#program');
     this.homePgBatchBtn = this.homePgNavBar.getByRole('button', { name: 'Batch' });
@@ -188,18 +188,50 @@ export class HomePage {
     await expect(this.homePgRoleLbl).toBeVisible(); 
   }
 
-  async verifyBarChartAvailability()
+  /*async verifyBarChartAvailability()
   {
     await expect(this.homePgBarChrt).toBeVisible();
     const chartDetails = await this.page.evaluate(() => {
 
     const canvas = document.querySelector('mat-card-content canvas');
     const chart = window.Chart?.getChart?.(canvas);
+
     if (!chart) {
       return null;
     }
     return chart.data.datasets.map(dataset => dataset.label);
     });
+
+    console.log('Chart diagnostic:', diagnostic);
+    console.log('Chart dataset labels:', chartDetails);
+
+    expect(chartDetails).not.toBeNull();
+    expect(chartDetails).toContain('Active');
+    expect(chartDetails).toContain('Inactive');
+  }*/
+
+  async verifyBarChartAvailability() {
+
+    await expect(this.homePgBarChrt).toBeVisible();
+
+    const chartDetails = await this.page.evaluate(() => {
+
+      const chartInstances = window.Chart?.instances;
+
+      if (!chartInstances) {
+        return null;
+      }
+
+      const barChart = Object.values(chartInstances).find(chart => chart.config?.type === 'bar');
+
+      if (!barChart) {
+        return null;
+      }
+
+      return barChart.data.datasets.map(dataset => dataset.label);
+    });
+
+    console.log('Bar chart dataset labels:', chartDetails);
 
     expect(chartDetails).not.toBeNull();
     expect(chartDetails).toContain('Active');
