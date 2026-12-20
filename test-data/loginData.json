@@ -1,0 +1,59 @@
+
+{
+  
+  "specialCharacterUsername": {
+    "username": "sdet.test@gmail.com%",
+    "password": "process.env.LMS_PASSWORD",
+    "role": "process.env.LMS_ROLE",
+    "expectedMessage": "Invalid username and password Please try again"
+  },
+
+  "emptyUsername": {
+    "username": "",
+    "expectedMessage": "Please enter your user name"
+  },
+
+  "emptyPassword": {
+    "username": "process.env.LMS_USERNAME",
+    "password": "",
+    "role": "process.env.LMS_ROLE",
+    "expectedMessage": "Please enter your password"
+  },
+
+  "wrongPassword": {
+    "username": "process.env.LMS_USERNAME",
+    "password": "WrongPassword123",
+    "role": "process.env.LMS_ROLE",
+    "expectedMessage": "Invalid username and password Please try again"
+  },
+
+  "noRoleSelected": {
+    "username": "process.env.LMS_USERNAME",
+    "password": "process.env.LMS_PASSWORD",
+    "role": "",
+    "expectedMessage": "Please select your role"
+  },
+
+  "invalidRole": {
+    "username": "process.env.LMS_USERNAME",
+    "password": "process.env.LMS_PASSWORD",
+    "role": "Staff",
+    "expectedMessage": "Please select correct role"
+  },
+
+  "keyboardLogin": {
+    "username": "process.env.LMS_USERNAME",
+    "password": "process.env.LMS_PASSWORD",
+    "role": "process.env.LMS_ROLE",
+    "interaction": "keyboard",
+    "expectedResult": "Welcome"
+  },
+
+  "mouseLogin": {
+    "username": "process.env.LMS_USERNAME",
+    "password": "process.env.LMS_PASSWORD",
+    "role": "process.env.LMS_ROLE",
+    "interaction": "mouse",
+    "expectedResult": "Welcome"
+  }
+}
