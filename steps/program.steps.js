@@ -81,48 +81,48 @@ Then('Admin should see Search bar', async ({ page }) => {
     await programPage.verifySearchBoxDisplayed();
   });
 
-/*
-Then('Admin should see manage program heading aligned on the left side', async ({}) => {
-  // Step: Then Admin should see manage program heading aligned on the left side
-  // From: features\manageProgramUI.feature:17:5
+// TC5: Search placeholder presence
+Then('Admin should see search... placeholder text',  async ({ page }) => {
+  const programPage = new ProgramPage(page);
+  await programPage.verifySearchPlaceholder();
 });
 
-Then('Admin should see search... placeholder text', async ({}) => {
-  // Step: Then Admin should see search... placeholder text
-  // From: features\manageProgramUI.feature:35:5
+// TC6: Verify data table column headers
+Then('Admin should see data table with column header on the Manage Program Page as Program Name, Program Description, Program Status, Edit\\/Delete', async ({ page }) => {
+  const programPage = new ProgramPage(page);
+  await programPage.verifyProgramTableColumnHeaders();
 });
 
-Then('Admin should see data table with column header on the Manage Program Page as Program Name, Program Description, Program Status, Edit\\/Delete', async ({}) => {
-  // Step: Then Admin should see data table with column header on the Manage Program Page as Program Name, Program Description, Program Status, Edit/Delete
-  // From: features\manageProgramUI.feature:41:5
+// TC7: Checkbox default state - header
+Then('Admin should see checkbox default state as unchecked beside Program Name column header', async ({ page }) => {
+    const programPage = new ProgramPage(page);
+    await programPage.verifyHeaderCheckboxUnchecked();
+  }
+);
+
+// TC8: Checkbox default state - datatable each rows
+Then('Admin should see check box default state as unchecked on the left side in all rows against program name', async ({ page }) => {
+  const programPage = new ProgramPage(page);
+  await programPage.verifyProgramRowCheckboxesUnchecked();
 });
 
-Then('Admin should see checkbox default state as unchecked beside Program Name column header', async ({}) => {
-  // Step: Then Admin should see checkbox default state as unchecked beside Program Name column header
-  // From: features\manageProgramUI.feature:47:5
-});
 
-Then('Admin should see check box default state as unchecked on the left side in all rows against program name', async ({}) => {
-  // Step: Then Admin should see check box default state as unchecked on the left side in all rows against program name
-  // From: features\manageProgramUI.feature:53:5
-});
-
-Then('Admin should see the sort arrow icon beside to each column header except Edit and Delete', async ({}) => {
+/*Then('Admin should see the sort arrow icon beside to each column header except Edit and Delete', async ({ page }) => {
   // Step: Then Admin should see the sort arrow icon beside to each column header except Edit and Delete
   // From: features\manageProgramUI.feature:59:5
 });
 
-Then('Admin should see the Edit and Delete buttons on each row of the data table', async ({}) => {
+Then('Admin should see the Edit and Delete buttons on each row of the data table', async ({ page }) => {
   // Step: Then Admin should see the Edit and Delete buttons on each row of the data table
   // From: features\manageProgramUI.feature:65:5
 });
 
-Then('Admin should see the text as {string} along with Pagination controls below the table', async ({}, arg) => {
+Then('Admin should see the text as {string} along with Pagination controls below the table', async ({ page }, arg) => {
   // Step: Then Admin should see the text as "Showing x to y of z entries" along with Pagination controls below the table
   // From: features\manageProgramUI.feature:71:5
 });
 
-Then('Admin should see the footer as {string} z- Total number of records', async ({}, arg) => {
+Then('Admin should see the footer as {string} z- Total number of records', async ({ page }, arg) => {
   // Step: Then Admin should see the footer as "In total there are z programs" z- Total number of records
   // From: features\manageProgramUI.feature:80:5
 });
