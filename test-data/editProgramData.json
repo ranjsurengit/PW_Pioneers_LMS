@@ -1,21 +1,21 @@
 
 {
     "editProgramIcon": {
-    "programNameToSearch": "PP-editicon"
+    "programNameToSearch": "PP-editic"
   },
 
   "editProgramName": {
-    "programNameToSearch": "PP-editname",
+    "programNameToSearch": "PP-editnam",
     "newProgramName": "ppNewName"
   },
 
   "editProgramDescription": {
-    "programNameToSearch": "PP-editdesc",
+    "programNameToSearch": "PP-editdes",
     "newProgramDescription": "ppNewDesc"
   },
 
   "editProgramStatus": {
-    "programNameToSearch": "PP-editstatus",
+    "programNameToSearch": "PP-editstat”",
     "newProgramStatus": "Inactive"
   },
 

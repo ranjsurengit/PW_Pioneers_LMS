@@ -42,7 +42,6 @@ export const test = base.extend({
         const editProgramPageObj = new EditProgramPage(page);
         await use(editProgramPageObj);
     },
-
 });
 
 export { expect } from '@playwright/test';
