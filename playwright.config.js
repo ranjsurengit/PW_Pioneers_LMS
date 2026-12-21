@@ -46,7 +46,7 @@ projects: [
     // Login and Logout tests - fresh browser contexts
     {
       name: 'chromium',
-      grep:/@login/,
+      grep: /@login|@logout/,
       use: {
         ...devices['Desktop Chrome'],
       },

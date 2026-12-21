@@ -12,8 +12,9 @@ export class HomePage {
     this.homePgBatchBtn = this.homePgNavBar.getByRole('button', { name: 'Batch' });
     this.homePgLogoutBtn = this.homePgNavBar.locator('#logout');
 
-    //Ranjan's code
+    //Ranjana's code
     this.programButton=page.getByRole('button', { name: 'Program' });
+    this.logoutButton = page.locator('#logout');
     /*this.homePgAppTitle = page.getByText('LMS - Learning Management');
     this.homePghomeBtn = page.getByRole('button', { name: 'Home' });
     this.homePgProgramBtn = page.getByRole('button', { name: 'Program' });
@@ -173,13 +174,22 @@ export class HomePage {
     ).toBeVisible();
   }
 
-  //Ranjana's code
-  async verifyHomePageDisplay() {
+  /* async verifyHomePageDisplay() {
     console.log('Current URL:', this.page.url());
 
     await this.page.screenshot({
         path: 'homepage-verification.png'
     });
+  }*/
+
+  //Ranjana's code
+  async verifyHomePageDisplay() {
+    await expect(this.logoutButton).toBeVisible();
+  }
+
+  async logout() {
+    await expect(this.logoutButton).toBeVisible();
+    await this.logoutButton.click();
   }
 
   async verifyWlecomMessageAvailablity()
@@ -283,3 +293,4 @@ export class HomePage {
     await expect(this.homePgStaffTblPhnClmHdr).toBeVisible(); 
   } 
 }
+
