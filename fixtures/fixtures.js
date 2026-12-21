@@ -1,47 +1,49 @@
+import { test as base } from "playwright-bdd";
 
-import { test as base } from 'playwright-bdd';
-
-import { LoginPage } from '../pages/LoginPage.js';
-import { HomePage } from '../pages/HomePage.js';
-import { EditProgramPage } from '../pages/EditProgramPage.js';
-
-import { loadSessionStorage } from '../setup/sessionStorage.js';
+import { LoginPage } from "../pages/LoginPage.js";
+import { HomePage } from "../pages/HomePage.js";
+import { EditProgramPage } from "../pages/EditProgramPage.js";
+import { BatchPage } from "../pages/BatchPage.js"; // Degi
+import { loadSessionStorage } from "../setup/sessionStorage.js";
 
 export const test = base.extend({
+  // Restore sessionStorage only for authenticated projects
+  page: async ({ context }, use, testInfo) => {
+    if (testInfo.project.name.startsWith("authenticated-")) {
+      await loadSessionStorage(context, process.env.LMS_BASE_URL);
+    }
 
-    // Restore sessionStorage only for authenticated projects
-    page: async ({ context }, use, testInfo) => {
+    const page = await context.newPage();
 
-        if (testInfo.project.name.startsWith('authenticated-')) {
-            await loadSessionStorage(context, process.env.LMS_BASE_URL);
-        }
+    await use(page);
 
-        const page = await context.newPage();
+    await page.close();
+  },
 
-        await use(page);
+  loginPageFixture: async ({ page }, use) => {
+    const loginPageObj = new LoginPage(page);
+    await use(loginPageObj);
+  },
 
-        await page.close();
-    },
+  homePageFixture: async ({ page }, use) => {
+    const homePageObj = new HomePage(page);
+    await use(homePageObj);
+  },
 
-    loginPageFixture: async ({ page }, use) => {
-        const loginPageObj = new LoginPage(page);
-        await use(loginPageObj);
-    },
+  loginDataFixture: async ({}, use) => {
+    const loginDataEmptyObj = {};
+    await use(loginDataEmptyObj);
+  },
 
-    homePageFixture: async ({ page }, use) => {
-        const homePageObj = new HomePage(page);
-        await use(homePageObj);
-    },
-
-    loginDataFixture: async ({}, use) => {
-        const loginDataEmptyObj = {};
-        await use(loginDataEmptyObj);
-    },
-
-    programPageFixture: async ({ page }, use) => {
-        const editProgramPageObj = new EditProgramPage(page);
-        await use(editProgramPageObj);
-    },
+  programPageFixture: async ({ page }, use) => {
+    const editProgramPageObj = new EditProgramPage(page);
+    await use(editProgramPageObj);
+  },
+  //Degi
+  batchPageFixture: async ({ page }, use) => {
+    const batchPageObj = new BatchPage(page);
+    await use(batchPageObj);
+  },
 });
 
-export { expect } from '@playwright/test';
+export { expect } from "@playwright/test";
