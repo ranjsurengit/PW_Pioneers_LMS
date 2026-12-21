@@ -12,11 +12,15 @@ Given('Admin is logged in to LMS Portal', async ({ page }) => {
 
    // Login only if login page is displayed
   if (await programPage.username.isVisible().catch(() => false)) {
+    console.log('Login page displayed - performing login');
+
     await programPage.login(
       process.env.LMS_USERNAME,
       process.env.LMS_PASSWORD
     );
   } else {
+    console.log('Already authenticated - skipping login');
+
     await programPage.verifyHomePage();
   }
 });

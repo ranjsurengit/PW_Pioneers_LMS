@@ -12,20 +12,16 @@ export class HomePage {
     this.homePgBatchBtn = this.homePgNavBar.getByRole('button', { name: 'Batch' });
     this.homePgLogoutBtn = this.homePgNavBar.locator('#logout');
 
-    //Ranjan's code
+    //Ranjana's code
     this.programButton=page.getByRole('button', { name: 'Program' });
-    /*this.homePgAppTitle = page.getByText('LMS - Learning Management');
-    this.homePghomeBtn = page.getByRole('button', { name: 'Home' });
-    this.homePgProgramBtn = page.getByRole('button', { name: 'Program' });
-    this.homePgBatchBtn = page.getByRole('button', { name: 'Batch' });
-    this.homePgLogoutBtn = page.getByRole('button', { name: 'Logout' });*/
+    this.logoutButton = page.locator('#logout');
 
     this.homePgWlcmMsg =  page.getByText('Welcome sdet.test@gmail.com');
     this.homePgRoleLbl = page.getByText('ADMIN');
     this.homePgBarChrt = page.locator('mat-card-content canvas');
     this.homePgUserCntCrdLbl =  page.getByText('User');
     this.homePgUserCntCrdCnt = page.locator('div.value').filter({ has: page.locator('.bottom', { hasText: /^User$/ }) }).locator('.top');
-    //this.homePgUserCntCrdCnt = page.locator('div.value[routerlink="/user"] .top');
+    
     this.homePgPrgmCntCrdLbl = page.getByText('Programs');
     this.homePgPrgmCntCrdCnt = page.locator('div.value').filter({ has: page.locator('.bottom', { hasText: /^Programs$/ }) }).locator('.top');
     this.homePgStaffCntCrdLbl = page.getByText('Staff', { exact: true });
@@ -97,25 +93,6 @@ export class HomePage {
     expect(logoutBox.x).toBeGreaterThan(navBox.x);
   }
   
-  /*async verifyNavBarElementsOrder(btnName)
-  {
-    const navButtons = [
-      this.homePghomeBtn,
-      this.homePgProgramBtn,
-      this.homePgBatchBtn,
-      this.homePgLogoutBtn
-    ];
-
-    const buttonBoxes = await Promise.all(navButtons.map(button => button.boundingBox()));
-
-    buttonBoxes.forEach(box => { expect(box).not.toBeNull(); });
-
-    // Verify navigation buttons appear from left to right
-    for (let i = 0; i < buttonBoxes.length - 1; i++) {
-      expect(buttonBoxes[i].x).toBeLessThan(buttonBoxes[i + 1].x);
-    }
-  }*/
-
   async verifyNavBarElementsOrder(buttonName) {
 
     const navButtons = [
@@ -173,13 +150,22 @@ export class HomePage {
     ).toBeVisible();
   }
 
-  //Ranjana's code
-  async verifyHomePageDisplay() {
+  /* async verifyHomePageDisplay() {
     console.log('Current URL:', this.page.url());
 
     await this.page.screenshot({
         path: 'homepage-verification.png'
     });
+  }*/
+
+  //Ranjana's code
+  async verifyHomePageDisplay() {
+    await expect(this.logoutButton).toBeVisible();
+  }
+
+  async logout() {
+    await expect(this.logoutButton).toBeVisible();
+    await this.logoutButton.click();
   }
 
   async verifyWlecomMessageAvailablity()
@@ -187,28 +173,6 @@ export class HomePage {
     await expect(this.homePgWlcmMsg).toBeVisible(); 
     await expect(this.homePgRoleLbl).toBeVisible(); 
   }
-
-  /*async verifyBarChartAvailability()
-  {
-    await expect(this.homePgBarChrt).toBeVisible();
-    const chartDetails = await this.page.evaluate(() => {
-
-    const canvas = document.querySelector('mat-card-content canvas');
-    const chart = window.Chart?.getChart?.(canvas);
-
-    if (!chart) {
-      return null;
-    }
-    return chart.data.datasets.map(dataset => dataset.label);
-    });
-
-    console.log('Chart diagnostic:', diagnostic);
-    console.log('Chart dataset labels:', chartDetails);
-
-    expect(chartDetails).not.toBeNull();
-    expect(chartDetails).toContain('Active');
-    expect(chartDetails).toContain('Inactive');
-  }*/
 
   async verifyBarChartAvailability() {
 
@@ -283,3 +247,4 @@ export class HomePage {
     await expect(this.homePgStaffTblPhnClmHdr).toBeVisible(); 
   } 
 }
+
