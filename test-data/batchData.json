@@ -1,0 +1,16 @@
+{
+  "tableHeaders": ["Batch Name", 
+  "Batch Description", 
+  "Batch Status", 
+  "No Of Classes", 
+  "Program Name", 
+  "Edit / Delete"],
+  "sortableHeaders": 
+  ["Batch Name", 
+  "Batch Description", 
+  "Batch Status", 
+  "No Of Classes", 
+  "Program Name"]
+}
+
+
