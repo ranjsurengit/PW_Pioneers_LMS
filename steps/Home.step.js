@@ -82,7 +82,7 @@ Then('Admin should see logout in the 5th place', async ({homePageFixture}) => {
   // Step: Then Admin should see logout in the 5th place
   // From: features\Home.feature:62:13
   const position = await homePageFixture.verifyNavBarElementsOrder('Logout');
-  expect(position).toBe('4th place');
+  expect(position).toBe('5th place');
 });
 
 Then('Admin should see welcome message with user name and role', async ({homePageFixture}) => {

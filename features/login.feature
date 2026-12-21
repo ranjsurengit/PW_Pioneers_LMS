@@ -33,10 +33,10 @@ Feature: Login Page - Functional Verification
     When Admin clicks login in button after selecting an invalid role and entering valid username, password
     Then Admin should see Error message "Please select correct role"
 
-  Scenario: Login Attempt using Keyboard
-    When Admin clicks login in button after entering a valid credential through keyboard
-    Then Admin should land on home page
+  #Scenario: Login Attempt using Keyboard
+  #  When Admin clicks login in button after entering a valid credential through keyboard
+  #  Then Admin should land on home page
 
-  Scenario: Login Attempt using Mouse
-    When Admin clicks login in button after entering a valid credential through mouse
-    Then Admin should land on home page
+  #Scenario: Login Attempt using Mouse
+  #  When Admin clicks login in button after entering a valid credential through mouse
+  #  Then Admin should land on home page

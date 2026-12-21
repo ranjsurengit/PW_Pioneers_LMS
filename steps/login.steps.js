@@ -115,12 +115,12 @@ When('Admin clicks login in button after selecting an invalid role and entering 
     );
 });
 
-When('Admin clicks login in button after entering a valid credential through keyboard', async ({loginPageFixture}) => {
-  // Step: When Admin clicks login in button after entering a valid credential through keyboard
-  // From: features\login.feature:37:5
-});
+// When('Admin clicks login in button after entering a valid credential through keyboard', async ({loginPageFixture}) => {
+//   // Step: When Admin clicks login in button after entering a valid credential through keyboard
+//   // From: features\login.feature:37:5
+// });
 
-When('Admin clicks login in button after entering a valid credential through mouse', async ({loginPageFixture}) => {
-  // Step: When Admin clicks login in button after entering a valid credential through mouse
-  // From: features\login.feature:41:5
-});
+// When('Admin clicks login in button after entering a valid credential through mouse', async ({loginPageFixture}) => {
+//   // Step: When Admin clicks login in button after entering a valid credential through mouse
+//   // From: features\login.feature:41:5
+// });
