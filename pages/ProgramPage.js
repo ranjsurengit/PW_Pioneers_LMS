@@ -9,9 +9,7 @@ export class ProgramPage {
     this.password = page.getByRole('textbox', { name: 'Password' });
 
     this.roleDropdown = page.getByRole('combobox', { name: 'Select the role Select the role' });
-
     this.adminOption = page.getByRole('option', { name: 'Admin' });
-
     this.loginButton = page.getByRole('button', { name: 'Login' });
 
     // Program navigation locators
@@ -23,10 +21,25 @@ export class ProgramPage {
     this.manageProgramHeading = page.getByText('Manage Program', { exact: true });
 
     // TC3: Delete button locator
-    this.deleteButton = page.getByRole('button', { name: 'Delete', exact: true });
-
-    // TC4: Search box locator
+    this.deleteButton = page.locator('mat-card-title button.p-button-danger');
+    //this.deleteButton = page.getByRole('button', { name: 'Delete', exact: true });
+   
+    // TC4/TC5: Search box locator
     this.searchBox = page.getByRole('textbox', { name: 'Search...', exact: true });
+
+    // TC6: Data table column header locators
+    this.programNameHeader = page.getByRole('columnheader', { name: /Program Name/ });
+    this.programDescriptionHeader = page.getByRole('columnheader', { name: /Program Description/ });
+    this.programStatusHeader = page.getByRole('columnheader', { name: /Program Status/ });
+    this.editDeleteHeader = page.getByRole('columnheader', { name: 'Edit / Delete', exact: true });
+
+    // TC7: Header checkbox locator
+    //this.headerCheckbox = page.getByRole('columnheader').first().getByRole('checkbox').first();
+    this.headerCheckbox = page.locator('thead input[type="checkbox"]');
+
+      // TC8: All program row checkboxes
+    //this.programRowCheckboxes = page.getByRole('rowgroup').nth(1).getByRole('row').locator('input[type="checkbox"]');
+    this.rowCheckboxes = page.locator('tbody input[type="checkbox"]');
   }
 
   async login(username, password) {
@@ -90,6 +103,41 @@ export class ProgramPage {
   async verifySearchBoxDisplayed() {
     await expect(this.searchBox).toBeVisible({ timeout: 10000 });
   }
+
+  // TC5: Verify Search placeholder
+  async verifySearchPlaceholder() {
+    await expect(this.searchBox).toBeVisible();
+    await expect(this.searchBox).toHaveAttribute('placeholder', 'Search...');
+  }
+
+  // TC6: Verify data table column headers
+  async verifyProgramTableColumnHeaders() {
+    await expect(this.programNameHeader).toBeVisible();
+    await expect(this.programDescriptionHeader).toBeVisible();
+    await expect(this.programStatusHeader).toBeVisible();
+    await expect(this.editDeleteHeader).toBeVisible();
+  }
+
+    // TC7: Verify header checkbox is unchecked
+  async verifyHeaderCheckboxUnchecked() {
+    await expect(this.headerCheckbox).toBeAttached();
+
+    await expect(this.headerCheckbox).not.toBeChecked();
+  }
+
+  // TC8: Verify all row checkboxes are unchecked
+  async verifyProgramRowCheckboxesUnchecked() {
+  const rows = this.page.locator('[role="row"]').filter({
+    has: this.page.locator('[role="gridcell"]')
+  });
+
+  const rowCount = await rows.count();
+
+  for (let i = 0; i < rowCount; i++) {
+    const checkbox = rows.nth(i).getByRole('checkbox');
+
+    await expect(checkbox).toBeVisible();
+    await expect(checkbox).not.toBeChecked();
+  }
 }
-
-
+}
