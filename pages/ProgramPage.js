@@ -1,45 +1,80 @@
-import { expect } from '@playwright/test';
+import { expect } from "@playwright/test";
 
 export class ProgramPage {
   constructor(page) {
     this.page = page;
 
     // Login locators
-    this.username = page.getByRole('textbox', { name: 'User' });
-    this.password = page.getByRole('textbox', { name: 'Password' });
+    this.username = page.getByRole("textbox", { name: "User" });
+    this.password = page.getByRole("textbox", { name: "Password" });
 
-    this.roleDropdown = page.getByRole('combobox', { name: 'Select the role Select the role' });
-    this.adminOption = page.getByRole('option', { name: 'Admin' });
-    this.loginButton = page.getByRole('button', { name: 'Login' });
+    this.roleDropdown = page.getByRole("combobox", {
+      name: "Select the role Select the role",
+    });
+    this.adminOption = page.getByRole("option", { name: "Admin" });
+    this.loginButton = page.getByRole("button", { name: "Login" });
 
     // Program navigation locators
-    this.programMenu = page.getByRole('button', { name: 'Program' });
-    this.addNewProgram = page.getByRole('menuitem', { name: 'Add New Program' });
+    this.programMenu = page.getByRole("button", { name: "Program" });
+    this.addNewProgram = page.getByRole("menuitem", {
+      name: "Add New Program",
+    });
 
     // Manage Program locators
-    this.overlayBackdrop = page.locator('.cdk-overlay-backdrop');
-    this.manageProgramHeading = page.getByText('Manage Program', { exact: true });
+    this.overlayBackdrop = page.locator(".cdk-overlay-backdrop");
+    this.manageProgramHeading = page.getByText("Manage Program", {
+      exact: true,
+    });
 
     // TC3: Delete button locator
-    this.deleteButton = page.locator('mat-card-title button.p-button-danger');
+    this.deleteButton = page.locator("mat-card-title button.p-button-danger");
     //this.deleteButton = page.getByRole('button', { name: 'Delete', exact: true });
-   
+
     // TC4/TC5: Search box locator
-    this.searchBox = page.getByRole('textbox', { name: 'Search...', exact: true });
+    this.searchBox = page.getByRole("textbox", {
+      name: "Search...",
+      exact: true,
+    });
 
     // TC6: Data table column header locators
-    this.programNameHeader = page.getByRole('columnheader', { name: /Program Name/ });
-    this.programDescriptionHeader = page.getByRole('columnheader', { name: /Program Description/ });
-    this.programStatusHeader = page.getByRole('columnheader', { name: /Program Status/ });
-    this.editDeleteHeader = page.getByRole('columnheader', { name: 'Edit / Delete', exact: true });
+    this.programNameHeader = page.getByRole("columnheader", {
+      name: /Program Name/,
+    });
+    this.programDescriptionHeader = page.getByRole("columnheader", {
+      name: /Program Description/,
+    });
+    this.programStatusHeader = page.getByRole("columnheader", {
+      name: /Program Status/,
+    });
+    this.editDeleteHeader = page.getByRole("columnheader", {
+      name: "Edit / Delete",
+      exact: true,
+    });
 
     // TC7: Header checkbox locator
     //this.headerCheckbox = page.getByRole('columnheader').first().getByRole('checkbox').first();
     this.headerCheckbox = page.locator('thead input[type="checkbox"]');
 
-      // TC8: All program row checkboxes
+    // TC8: All program row checkboxes
     //this.programRowCheckboxes = page.getByRole('rowgroup').nth(1).getByRole('row').locator('input[type="checkbox"]');
     this.rowCheckboxes = page.locator('tbody input[type="checkbox"]');
+
+    //D
+    //this.programMenu = page.getByRole("button", { name: "Program" });
+    this.programDetailsDialog = page.getByRole("dialog", {
+      name: "Program Details",
+    });
+    //
+    this.programNameInput = page.getByRole("textbox", { name: "Name *" });
+    this.programDescriptionInput = page.getByRole("textbox", {
+      name: "Description",
+    });
+    this.activeStatusRadio = page.locator(".p-radiobutton-box").first();
+    this.programSaveButton = page.getByRole("button", { name: "Save" });
+    this.programCreatedMessage = page
+      .getByRole("alert")
+      .filter({ hasText: "Program Created Successfully" });
+    //====
   }
 
   async login(username, password) {
@@ -87,10 +122,10 @@ export class ProgramPage {
   // TC2: Verify Manage Program heading alignment
   async verifyManageProgramHeadingLeftAlignment() {
     await expect(this.manageProgramHeading).toBeVisible();
-    const alignment = await this.manageProgramHeading.evaluate(element => {
+    const alignment = await this.manageProgramHeading.evaluate((element) => {
       return window.getComputedStyle(element).textAlign;
     });
-    expect(alignment).toBe('left');
+    expect(alignment).toBe("left");
   }
 
   // TC3: Verify Delete button is disabled
@@ -107,7 +142,7 @@ export class ProgramPage {
   // TC5: Verify Search placeholder
   async verifySearchPlaceholder() {
     await expect(this.searchBox).toBeVisible();
-    await expect(this.searchBox).toHaveAttribute('placeholder', 'Search...');
+    await expect(this.searchBox).toHaveAttribute("placeholder", "Search...");
   }
 
   // TC6: Verify data table column headers
@@ -118,7 +153,7 @@ export class ProgramPage {
     await expect(this.editDeleteHeader).toBeVisible();
   }
 
-    // TC7: Verify header checkbox is unchecked
+  // TC7: Verify header checkbox is unchecked
   async verifyHeaderCheckboxUnchecked() {
     await expect(this.headerCheckbox).toBeAttached();
 
@@ -127,17 +162,32 @@ export class ProgramPage {
 
   // TC8: Verify all row checkboxes are unchecked
   async verifyProgramRowCheckboxesUnchecked() {
-  const rows = this.page.locator('[role="row"]').filter({
-    has: this.page.locator('[role="gridcell"]')
-  });
+    const rows = this.page.locator('[role="row"]').filter({
+      has: this.page.locator('[role="gridcell"]'),
+    });
 
-  const rowCount = await rows.count();
+    const rowCount = await rows.count();
 
-  for (let i = 0; i < rowCount; i++) {
-    const checkbox = rows.nth(i).getByRole('checkbox');
+    for (let i = 0; i < rowCount; i++) {
+      const checkbox = rows.nth(i).getByRole("checkbox");
 
-    await expect(checkbox).toBeVisible();
-    await expect(checkbox).not.toBeChecked();
+      await expect(checkbox).toBeVisible();
+      await expect(checkbox).not.toBeChecked();
+    }
   }
-}
+
+  //D
+  async openAddNewProgram() {
+    await this.page.goto("/");
+    await this.programMenu.click();
+    await this.addNewProgram.click();
+  }
+
+  async createProgram(name, description) {
+    await this.programNameInput.fill(name);
+    await this.programDescriptionInput.fill(description);
+    await this.activeStatusRadio.click();
+    await this.programSaveButton.click();
+  }
+  //====
 }

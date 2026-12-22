@@ -1,22 +1,19 @@
-import path from 'path';
-import { defineConfig, devices } from '@playwright/test';
-import { defineBddConfig } from 'playwright-bdd';
-import dotenv from 'dotenv';
+import path from "path";
+import { defineConfig, devices } from "@playwright/test";
+import { defineBddConfig } from "playwright-bdd";
+import dotenv from "dotenv";
 
 dotenv.config();
 
 // BDD configuration
 
 const testDir = defineBddConfig({
-  features: 'features/**/*.feature',
-  steps: [
-    'steps/**/*.js',
-    'fixtures/**/*.js'
-  ],
+  features: "features/**/*.feature",
+  steps: ["steps/**/*.js", "fixtures/**/*.js"],
 });
 
 // Authentication file
-const AUTH_FILE = path.resolve('playwright/.auth/admin.json');
+const AUTH_FILE = path.resolve("playwright/.auth/admin.json");
 
 export default defineConfig({
   testDir,
@@ -30,77 +27,83 @@ export default defineConfig({
 
   // Reporters
   reporter: [
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['allure-playwright'],
+    ["html", { outputFolder: "playwright-report", open: "never" }],
+    ["allure-playwright"],
   ],
 
   // Common browser settings
   use: {
     baseURL: process.env.LMS_BASE_URL,
-    trace: 'on-first-retry',
-    screenshot: 'only-on-failure',
+    trace: "on-first-retry",
+    screenshot: "only-on-failure",
   },
 
   // Browser and authentication projects
-projects: [
+  projects: [
     // Login and Logout tests - fresh browser contexts
     {
-      name: 'chromium',
+      name: "chromium",
       grep: /@login|@logout/,
       use: {
-        ...devices['Desktop Chrome'],
+        ...devices["Desktop Chrome"],
       },
     },
     {
-      name: 'firefox',
-      grep:/@login/,
+      name: "firefox",
+      grep: /@login/,
       use: {
-        ...devices['Desktop Firefox'],
+        ...devices["Desktop Firefox"],
       },
     },
     {
-      name: 'webkit',
-      grep:/@login/,
+      name: "webkit",
+      grep: /@login/,
       use: {
-        ...devices['Desktop Safari'],
+        ...devices["Desktop Safari"],
       },
     },
 
     // Setup project - login and save authentication state
     {
-      name: 'setup',
-      testDir: './setup',
-      testMatch: '**/auth.setup.js',
+      name: "setup",
+      testDir: "./setup",
+      testMatch: "**/auth.setup.js",
       use: {
-        ...devices['Desktop Chrome'],
+        ...devices["Desktop Chrome"],
       },
     },
 
     // Authenticated tests - reuse saved authentication state
     {
-      name: 'authenticated-chromium',
+      name: "authenticated-chromium",
       grep: /@authenticated/,
-      dependencies: ['setup'],
+      dependencies: ["setup"],
       use: {
-        ...devices['Desktop Chrome'],
+        ...devices["Desktop Chrome"],
         storageState: AUTH_FILE,
       },
     },
     {
-      name: 'authenticated-firefox',
+      name: "authenticated-program-add",
+      grep: /@programAdd/,
+      dependencies: ["setup"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "authenticated-firefox",
       grep: /@authenticated/,
-      dependencies: ['setup'],
+      dependencies: ["setup"],
       use: {
-        ...devices['Desktop Firefox'],
+        ...devices["Desktop Firefox"],
         storageState: AUTH_FILE,
       },
     },
     {
-      name: 'authenticated-webkit',
+      name: "authenticated-webkit",
       grep: /@authenticated/,
-      dependencies: ['setup'],
+      dependencies: ["setup"],
       use: {
-        ...devices['Desktop Safari'],
+        ...devices["Desktop Safari"],
         storageState: AUTH_FILE,
       },
     },
