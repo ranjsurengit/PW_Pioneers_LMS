@@ -5,12 +5,50 @@
   "No Of Classes", 
   "Program Name", 
   "Edit / Delete"],
+  
   "sortableHeaders": 
   ["Batch Name", 
   "Batch Description", 
   "Batch Status", 
   "No Of Classes", 
-  "Program Name"]
+  "Program Name"],
+
+  "validBatch": {
+    "suffix": "02",
+    "description": "Desc for batch",
+    "noOfClasses": "5"
+  },
+  "invalid": {
+    "alphabets": "abc",
+    "suffixError": "This field accept only numbers and max 5 count."
+  },
+  "blankClasses": {
+    "suffix": "04",
+    "description": "Description for batch",
+    "noOfClasses": "",
+    "error": "Number of classes is required."
+  },
+  "cancelBatch": {
+    "suffix": "03",
+    "description": "Description for batch",
+    "noOfClasses": "5"
+  },
+    "editBatch": {
+    "description": "Updated description",
+    "noOfClasses": "7",
+    "successMessage": "Batch Updated Successfully"
+  },
+    "deleteBatch": {
+    "successMessage": "batch Deleted"
+  },
+    "invalidEdit": {
+    "noOfClasses": "",
+    "error": "Number of classes is required."
+  },
+  "cancelEdit": {
+    "description": "Should not be saved"
+  }
+
 }
 
 
