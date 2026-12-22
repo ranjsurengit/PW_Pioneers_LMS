@@ -9,10 +9,6 @@ export async function saveSessionStorage(page) {
         return Object.entries(sessionStorage);
     });
 
-    //Diagnostic purpose
-    //console.log('SessionStorage keys:', sessionData.map(([key]) => key));
-    //console.log('SessionStorage entry count:', sessionData.length);
-
     fs.mkdirSync(path.dirname(sessionFile), { recursive: true });
     
     fs.writeFileSync(
@@ -26,8 +22,6 @@ export async function loadSessionStorage(context, baseURL) {
         fs.readFileSync(sessionFile, 'utf-8')
     );
 
-    //Diagnostic purpose
-    //console.log('Restoring sessionStorage keys:', sessionData.map(([key]) => key));
 
     const origin = new URL(baseURL).origin;
 
