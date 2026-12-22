@@ -1,26 +1,26 @@
 
 {
     "editProgramIcon": {
-    "programNameToSearch": "PP-editdescT"
+    "programNameToSearch": "PP-editdescV"
   },
 
   "editProgramName": {
-    "programNameToSearch": "PP-editnameT",
-    "newProgramName": "ppNewNameT"
+    "programNameToSearch": "PP-editnameV",
+    "newProgramName": "ppNewNameV"
   },
 
   "editProgramDescription": {
-    "programNameToSearch": "PP-editdescT",
-    "newProgramDescription": "ppNewDesc"
+    "programNameToSearch": "PP-editdescV",
+    "newProgramDescription": "ppNewDescV"
   },
 
   "editProgramStatus": {
-    "programNameToSearch": "PP-editstatusT",
+    "programNameToSearch": "PP-editstatusV",
     "newProgramStatus": "Inactive"
   },
 
   "verifyEditedProgramDetails": {
-    "programNameToSearch": "ppNewNameT",
-    "expectedProgramName": "ppNewNameT"
+    "programNameToSearch": "ppNewNameV",
+    "expectedProgramName": "ppNewNameV"
   }
 }
