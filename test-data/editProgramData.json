@@ -1,26 +1,26 @@
 
 {
     "editProgramIcon": {
-    "programNameToSearch": "PP-editdescS"
+    "programNameToSearch": "PP-editdescRSTV"
   },
 
   "editProgramName": {
-    "programNameToSearch": "PP-editnameS",
-    "newProgramName": "ppNewNameS"
+    "programNameToSearch": "PP-editnameRSTV",
+    "newProgramName": "ppNewNameRSTV"
   },
 
   "editProgramDescription": {
-    "programNameToSearch": "PP-editdescS",
-    "newProgramDescription": "ppNewDescS"
+    "programNameToSearch": "PP-editdescRSTV",
+    "newProgramDescription": "ppNewDescRSTV"
   },
 
   "editProgramStatus": {
-    "programNameToSearch": "PP-editstatusS",
+    "programNameToSearch": "PP-editstatusRSTV",
     "newProgramStatus": "Inactive"
   },
 
   "verifyEditedProgramDetails": {
-    "programNameToSearch": "ppNewNameS",
-    "expectedProgramName": "ppNewNameS"
+    "programNameToSearch": "ppNewNameRSTV",
+    "expectedProgramName": "ppNewNameRSTV"
   }
 }
