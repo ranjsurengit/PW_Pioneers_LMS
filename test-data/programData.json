@@ -1,0 +1,7 @@
+{
+  "validProgram": {
+    "namePrefix": "ProgramA",
+    "description": "Program description A",
+    "status": "Active"
+  }
+}

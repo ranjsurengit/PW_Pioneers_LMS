@@ -3,7 +3,9 @@ import { test as base } from "playwright-bdd";
 import { LoginPage } from "../pages/LoginPage.js";
 import { HomePage } from "../pages/HomePage.js";
 import { EditProgramPage } from "../pages/EditProgramPage.js";
+import { ProgramPage } from "../pages/ProgramPage.js"; //Degi
 import { BatchPage } from "../pages/BatchPage.js"; // Degi
+import { TestContext } from "../utils/TestContext.js"; //Degi
 import { loadSessionStorage } from "../setup/sessionStorage.js";
 
 export const test = base.extend({
@@ -40,9 +42,16 @@ export const test = base.extend({
     await use(editProgramPageObj);
   },
   //Degi
+  addProgramPageFixture: async ({ page }, use) => {
+    const addProgramPageObj = new ProgramPage(page);
+    await use(addProgramPageObj);
+  },
   batchPageFixture: async ({ page }, use) => {
     const batchPageObj = new BatchPage(page);
     await use(batchPageObj);
+  },
+  contextFixture: async ({}, use) => {
+    await use(new TestContext());
   },
 });
 
