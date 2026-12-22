@@ -36,6 +36,7 @@ export default defineConfig({
     baseURL: process.env.LMS_BASE_URL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
+    launchOptions: { slowMo: Number(process.env.SLOWMO || 0) },
   },
 
   // Browser and authentication projects
@@ -87,6 +88,24 @@ export default defineConfig({
       name: "authenticated-program-add",
       grep: /@programAdd/,
       dependencies: ["setup"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "authenticated-batch-add",
+      grep: /@batchAdd/,
+      dependencies: ["authenticated-program-add"], // runs after the program is created
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "authenticated-batch-edit",
+      grep: /@batchEdit/,
+      dependencies: ["authenticated-batch-add"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      name: "authenticated-batch-delete",
+      grep: /@batchDelete/,
+      dependencies: ["authenticated-batch-edit"], // delete only after edit
       use: { ...devices["Desktop Chrome"] },
     },
     {
